@@ -40,7 +40,12 @@ section>button,#gift #open{background:#fff;color:#c9184a;border:0;border-radius:
 @keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
 @media(prefers-reduced-motion:reduce){.fx{display:none}}
 /* Final visual pass */
-#messageForm{display:flex;flex-direction:column;gap:10px;text-align:right}
+#messageForm{display:flex;flex-direction:column;gap:10px;text-align:right;position:relative;overflow:visible}
+.cat-hanger{position:absolute;z-index:4;right:-59px;top:48px;width:112px;pointer-events:none;transform:rotate(5deg);filter:drop-shadow(2px 5px 2px #3b092633);animation:cat-sway 3.6s ease-in-out infinite;transform-origin:top center}
+.cat-hanger svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes cat-sway{0%,100%{rotate:3deg}50%{rotate:-4deg}}
+@media(max-width:520px){.cat-hanger{right:-28px;top:58px;width:82px}}
+@media(prefers-reduced-motion:reduce){.cat-hanger{animation:none}}
 #dreamForm{display:flex;flex-direction:column;gap:10px;text-align:right}
 #dreamForm label{color:#590d22}
 #dreamStatus{min-height:1.8em;margin:0;font-size:15px;color:#8c2f22}
@@ -90,6 +95,23 @@ button:hover{transform:translateY(-3px);filter:brightness(1.06)}
  <h2>احكيلي، أنا سامعك</h2>
  <p>لو في حاجة مضايقاكي أو شاغلة بالك، اكتبي براحتك. تقدري تبعتيلي كل مرة تحتاجي فيها.</p>
  <form class="box" id="messageForm">
+  <div class="cat-hanger" aria-hidden="true">
+   <svg viewBox="0 0 130 160" xmlns="http://www.w3.org/2000/svg">
+    <path d="M83 88 C112 102 112 129 94 137 C82 142 77 131 86 124" fill="none" stroke="#b9a18e" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="87" cy="105" rx="25" ry="34" fill="#d8c6b5"/>
+    <path d="M68 87 Q45 78 28 91 Q20 98 28 104 Q39 109 56 99" fill="#d8c6b5" stroke="#b9a18e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M66 76 Q43 65 31 77 Q24 85 32 91 Q43 96 59 87" fill="#e8d7c7" stroke="#b9a18e" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="79" cy="47" rx="34" ry="31" fill="#e8d7c7" stroke="#b9a18e" stroke-width="3"/>
+    <path d="M52 29 L48 3 Q48 -1 54 3 L72 19 M87 18 L107 3 Q113 0 111 8 L106 32" fill="#e8d7c7" stroke="#b9a18e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M52 12 L62 22 M99 21 L108 11" stroke="#e99eaa" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="67" cy="48" rx="3.8" ry="5" fill="#493a37"/><ellipse cx="91" cy="48" rx="3.8" ry="5" fill="#493a37"/>
+    <path d="M76 58 Q80 62 84 58" fill="none" stroke="#b66f78" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M78 55 Q81 52 84 55" fill="#e58d9c"/>
+    <path d="M53 56 L32 52 M53 63 L31 66 M105 56 L123 51 M105 63 L124 67" stroke="#b9a18e" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M62 76 Q69 68 77 76 Q86 68 94 77" fill="none" stroke="#b9a18e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M75 80 Q79 84 84 80" fill="none" stroke="#b9a18e" stroke-width="2" stroke-linecap="round"/>
+   </svg>
+  </div>
   <label for="t">مساحتك للكلام من غير استعجال</label>
   <textarea id="t" name="message" placeholder="احكيلي كل اللي جواكي..." aria-label="اكتبي رسالتك" required maxlength="10000"></textarea>
   <input type="hidden" name="_subject" value="رسالة جديدة من مساحة إسراء">
