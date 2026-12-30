@@ -41,6 +41,10 @@ section>button,#gift #open{background:#fff;color:#c9184a;border:0;border-radius:
 @media(prefers-reduced-motion:reduce){.fx{display:none}}
 /* Final visual pass */
 #messageForm{display:flex;flex-direction:column;gap:10px;text-align:right}
+#dreamForm{display:flex;flex-direction:column;gap:10px;text-align:right}
+#dreamForm label{color:#590d22}
+#dreamStatus{min-height:1.8em;margin:0;font-size:15px;color:#8c2f22}
+#dreamSend:disabled{opacity:.55;cursor:wait}
 #messageForm label{color:#590d22}
 #sendStatus{min-height:1.8em;margin:0;font-size:15px;color:#8c2f22}
 #send:disabled{opacity:.55;cursor:wait}
@@ -94,6 +98,18 @@ button:hover{transform:translateY(-3px);filter:brightness(1.06)}
   <p id="sendStatus" role="status" aria-live="polite"></p>
  </form>
 </section>
+<section id="dreams">
+ <h2>أمنيات إسراء ✨</h2>
+ <p>كل حاجة نفسك فيها… كبيرة أو صغيرة، اكتبيها هنا وخليها مكان يجمع أحلامك.</p>
+ <form class="box" id="dreamForm">
+  <label for="dreamsText">إيه الحاجات اللي بتتمنيها؟</label>
+  <textarea id="dreamsText" name="wishes" placeholder="نفسي أسافر... أتعلم... أحقق..." aria-label="اكتبي أمنياتك" required maxlength="10000"></textarea>
+  <input type="hidden" name="_subject" value="أمنيات جديدة من إسراء ✨">
+  <input type="hidden" name="source" value="For Esraa — wishes">
+  <button id="dreamSend" type="submit">احفظي أمنياتك ❤️</button>
+  <p id="dreamStatus" role="status" aria-live="polite"></p>
+ </form>
+</section>
 <script>
 function love(x,y,n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx';e.textContent=['❤️','💖','🌸','💕','🌹'][Math.random()*5|0];
 e.style.cssText=`left:${x??Math.random()*innerWidth}px;top:${y??innerHeight}px;margin-left:${(Math.random()-.5)*(x==null?0:140)}px;font-size:${14+Math.random()*26}px;--d:${3+Math.random()*4}s`;
@@ -102,6 +118,22 @@ setInterval(()=>love(null,null,1),350);
 addEventListener('click',e=>love(e.clientX,e.clientY,6));
 document.querySelectorAll('.cards button').forEach(b=>b.onclick=()=>{b.textContent=b.dataset.t;b.classList.add('on')});
 const $=id=>document.getElementById(id);
+$('dreamForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=$('dreamSend'),status=$('dreamStatus'),wishes=$('dreamsText').value.trim();
+ if(!wishes){status.textContent='اكتبي أمنياتك الأول.';return}
+ button.disabled=true;status.textContent='بنبعت أمنياتك...';
+ try{
+  const response=await fetch('https://formspree.io/f/mrpkdgre',{
+   method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}
+  });
+  if(!response.ok)throw new Error('تعذر الإرسال');
+  form.reset();status.textContent='وصلت أمنياتك ❤️ خليها دايمًا قدام عينيكي.';
+  if(window.fly)window.fly();
+ }catch(error){
+  status.textContent='مقدرناش نبعت أمنياتك دلوقتي. اتأكدي من الإنترنت وجربي تاني.';
+ }finally{button.disabled=false}
+});
 $('messageForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget,button=$('send'),status=$('sendStatus'),message=$('t').value.trim();
