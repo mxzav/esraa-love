@@ -1,13 +1,31 @@
-# For Esraa — A Little Universe
+# For Esraa — A Little Universe ❤️
 
-A small New Year romantic experience for Esraa.
+**A little website, made with a lot of love.**
 
-## Publish with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then press **Save**.
-4. Wait for GitHub Pages to finish publishing.
+مش كل الهدايا بتتغلف… في هدايا بتتعمل بالكود، بالتفاصيل الصغيرة، وبحب كبير.  
+المشروع ده تجربة رقمية بسيطة وخاصة، اتعملت عشان تكون ذكرى مختلفة مع بداية سنة جديدة.
 
-Expected address: https://mxzav.github.io/esraa-love/
+**Made with love, just for Esraa.** ✨
 
-The site is a static HTML page. No build step or paid hosting is required.
+🌐 **Live website:** https://esraa.m7mdmo3taz.me
+
+---
+
+## About the project
+
+A personal New Year experience featuring a winter-inspired atmosphere, interactive moments, and a 3D visual scene.
+
+Built with:
+- HTML, CSS, and JavaScript
+- Three.js for the 3D scene
+- Responsive layout for desktop and mobile
+
+## Run locally
+
+Open `index.html` in a modern browser.
+
+## Publish
+
+The project is hosted as a static website. Its public address is:
+
+https://esraa.m7mdmo3taz.me
