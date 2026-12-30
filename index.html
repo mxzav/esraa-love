@@ -126,9 +126,38 @@ section>button,#gift #open{padding:10px 24px}
 }
 @media(hover:none){button:hover{transform:none;filter:none}}
 
+
+/* Music player */
+#musicDock{position:fixed;z-index:20;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #fff8;border-radius:999px;background:#3b0926dd;color:#fff;box-shadow:0 5px 22px #18051b66;backdrop-filter:blur(12px);font:700 14px Tajawal,sans-serif}
+#musicDock button{min-height:36px;margin:0;padding:4px 10px;border:0;border-radius:999px;background:#fff;color:#9d174d;font:700 14px Tajawal,sans-serif}
+#musicState{font-size:12px;opacity:.9}
+@media(max-width:380px){#musicDock{left:8px;bottom:8px;padding:6px 9px;gap:6px}#musicState{display:none}}
+
 </style>
 </head>
 <body>
+
+<audio id="siteMusic" src="/ahwak.mp3" preload="auto" loop playsinline></audio>
+<div id="musicDock" dir="rtl" aria-label="مشغل موسيقى الموقع">
+ <button id="musicToggle" type="button">شغّلي الأغنية ♫</button>
+ <span id="musicState">أهواك</span>
+</div>
+<script>
+(()=>{
+ const audio=document.getElementById('siteMusic'),btn=document.getElementById('musicToggle'),state=document.getElementById('musicState');
+ async function play(){
+  try{await audio.play();btn.textContent='إيقاف الموسيقى';state.textContent='♪ شغالة';}
+  catch(e){btn.textContent='شغّلي الأغنية ♫';state.textContent='اضغطي للتشغيل';}
+ }
+ btn.addEventListener('click',async()=>{
+  if(audio.paused) await play();
+  else{audio.pause();btn.textContent='شغّلي الأغنية ♫';state.textContent='متوقفة';}
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!audio.paused)audio.play().catch(()=>{});});
+ play();
+})();
+</script>
+
 <section>
  <div><h1 style="opacity:0;height:0;overflow:hidden">إسراء</h1><p>بصي، أنا مش شاطر في الكلام… فعملتلك ده.</p><div id="count" aria-live="polite"></div></div>
  <button onclick="document.getElementById('gift').scrollIntoView({behavior:'smooth'})">انزلي تحت</button>
