@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://esraa-love-one.vercel.app/sitemap.xml
+Sitemap: https://esraa.m7mdmo3taz.me/sitemap.xml
