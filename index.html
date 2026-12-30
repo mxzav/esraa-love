@@ -150,8 +150,14 @@ $('messageForm').addEventListener('submit',async e=>{
   status.textContent='مقدرتش أبعت الرسالة دلوقتي. اتأكدي من اتصال الإنترنت وجربي تاني.';
  }finally{button.disabled=false}
 });
-function tick(){const s=Math.max(0,Math.floor((new Date(2027,0,1,0,0,0)-Date.now())/1000));
-$('count').textContent=s>0?`فاضل على 2027: ${Math.floor(s/86400)} يوم و ${Math.floor(s/3600)%24} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`:'كل سنة وإنتي طيبة، 2027 بدأت'}
+function tick(){
+ const target=new Date(2027,0,1,0,0,0).getTime();
+ const remaining=target-Date.now();
+ if(remaining<=0){$('count').textContent='';$('count').hidden=true;return}
+ $('count').hidden=false;
+ const s=Math.floor(remaining/1000);
+ $('count').textContent=`فاضل على 2027: ${Math.floor(s/86400)} يوم و ${Math.floor(s/3600)%24} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`;
+}
 tick();setInterval(tick,1000);
 $('open').onclick=()=>{$('msg').classList.add('on');$('open').hidden=true;love(null,null,60);window.openGift&&openGift()};
 </script>
