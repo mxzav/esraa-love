@@ -40,6 +40,10 @@ section>button,#gift #open{background:#fff;color:#c9184a;border:0;border-radius:
 @keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
 @media(prefers-reduced-motion:reduce){.fx{display:none}}
 /* Final visual pass */
+#messageForm{display:flex;flex-direction:column;gap:10px;text-align:right}
+#messageForm label{color:#590d22}
+#sendStatus{min-height:1.8em;margin:0;font-size:15px;color:#8c2f22}
+#send:disabled{opacity:.55;cursor:wait}
 html{background:linear-gradient(145deg,#3b0926 0%,#8e1746 48%,#250d38 100%) fixed}
 body{background:transparent;overflow-x:hidden}
 body>section{position:relative;z-index:1}
@@ -79,13 +83,16 @@ button:hover{transform:translateY(-3px);filter:brightness(1.06)}
  <p>دوسي على كل كارت</p>
 </section>
 <section id="wishes">
- <h2>نفسك في إيه؟</h2>
- <div class="box">
-  <textarea id="t" placeholder="مش للسنة دي بس… في عمرك كله" aria-label="اكتبي أمنياتك"></textarea>
-  <button id="add">طيّريها</button>
-  <ul id="list"></ul>
-  <button id="send">لو حابة أعرفهم، ابعتيهم</button>
- </div>
+ <h2>احكيلي، أنا سامعك</h2>
+ <p>لو في حاجة مضايقاكي أو شاغلة بالك، اكتبي براحتك. تقدري تبعتيلي كل مرة تحتاجي فيها.</p>
+ <form class="box" id="messageForm">
+  <label for="t">مساحتك للكلام من غير استعجال</label>
+  <textarea id="t" name="message" placeholder="احكيلي كل اللي جواكي..." aria-label="اكتبي رسالتك" required maxlength="10000"></textarea>
+  <input type="hidden" name="_subject" value="رسالة جديدة من مساحة إسراء">
+  <input type="hidden" name="source" value="For Esraa — website">
+  <button id="send" type="submit">ابعتيلي كلامك ❤️</button>
+  <p id="sendStatus" role="status" aria-live="polite"></p>
+ </form>
 </section>
 <script>
 function love(x,y,n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx';e.textContent=['❤️','💖','🌸','💕','🌹'][Math.random()*5|0];
@@ -95,11 +102,22 @@ setInterval(()=>love(null,null,1),350);
 addEventListener('click',e=>love(e.clientX,e.clientY,6));
 document.querySelectorAll('.cards button').forEach(b=>b.onclick=()=>{b.textContent=b.dataset.t;b.classList.add('on')});
 const $=id=>document.getElementById(id);
-let wishes=[];try{wishes=JSON.parse(localStorage.getItem('wishes'))||[]}catch(e){}
-function show(){$('list').replaceChildren(...wishes.map(w=>Object.assign(document.createElement('li'),{textContent:w})))}
-show();
-$('add').onclick=()=>{const v=$('t').value.trim();if(!v)return;wishes.push(v);$('t').value='';try{localStorage.setItem('wishes',JSON.stringify(wishes))}catch(e){}show();window.fly&&fly()};
-$('send').onclick=()=>{if(wishes.length)open('https://wa.me/?text='+encodeURIComponent('أمنياتي\n• '+wishes.join('\n• ')))};
+$('messageForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=$('send'),status=$('sendStatus'),message=$('t').value.trim();
+ if(!message){status.textContent='اكتبي رسالتك الأول.';return}
+ button.disabled=true;status.textContent='بنبعت رسالتك...';
+ try{
+  const response=await fetch('https://formspree.io/f/mrpkdgre',{
+   method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}
+  });
+  if(!response.ok)throw new Error('تعذر الإرسال');
+  form.reset();status.textContent='وصلت رسالتك ❤️ شكرًا إنك شاركتيني اللي جواكي.';
+  if(window.fly)window.fly();
+ }catch(error){
+  status.textContent='مقدرتش أبعت الرسالة دلوقتي. اتأكدي من اتصال الإنترنت وجربي تاني.';
+ }finally{button.disabled=false}
+});
 function tick(){const s=Math.max(0,Math.floor((new Date(2027,0,1,0,0,0)-Date.now())/1000));
 $('count').textContent=s>0?`فاضل على 2027: ${Math.floor(s/86400)} يوم و ${Math.floor(s/3600)%24} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`:'كل سنة وإنتي طيبة، 2027 بدأت'}
 tick();setInterval(tick,1000);
