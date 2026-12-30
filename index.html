@@ -127,34 +127,34 @@ section>button,#gift #open{padding:10px 24px}
 @media(hover:none){button:hover{transform:none;filter:none}}
 
 
-/* Music player */
-#musicDock{position:fixed;z-index:20;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #fff8;border-radius:999px;background:#3b0926dd;color:#fff;box-shadow:0 5px 22px #18051b66;backdrop-filter:blur(12px);font:700 14px Tajawal,sans-serif}
-#musicDock button{min-height:36px;margin:0;padding:4px 10px;border:0;border-radius:999px;background:#fff;color:#9d174d;font:700 14px Tajawal,sans-serif}
-#musicState{font-size:12px;opacity:.9}
-@media(max-width:380px){#musicDock{left:8px;bottom:8px;padding:6px 9px;gap:6px}#musicState{display:none}}
+/* Minimal floating music control */
+#musicDock{position:fixed;z-index:20;left:16px;bottom:16px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #ffffffaa;border-radius:50%;background:#fff;color:#9d174d;box-shadow:0 5px 22px #18051b66;backdrop-filter:blur(12px)}
+#musicDock button{display:grid;place-items:center;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#9d174d;font:700 21px Tajawal,sans-serif;line-height:1}
+@media(max-width:380px){#musicDock{left:10px;bottom:10px;width:44px;height:44px}}
 
 </style>
 </head>
 <body>
 
 <audio id="siteMusic" src="/ahwak.mp3" preload="auto" loop playsinline></audio>
-<div id="musicDock" dir="rtl" aria-label="مشغل موسيقى الموقع">
- <button id="musicToggle" type="button">شغّلي الأغنية ♫</button>
- <span id="musicState">أهواك</span>
+<div id="musicDock" aria-label="التحكم في الموسيقى">
+ <button id="musicToggle" type="button" aria-label="إيقاف أو تشغيل الأغنية" title="إيقاف أو تشغيل الأغنية">♫</button>
 </div>
 <script>
 (()=>{
- const audio=document.getElementById('siteMusic'),btn=document.getElementById('musicToggle'),state=document.getElementById('musicState');
- async function play(){
-  try{await audio.play();btn.textContent='إيقاف الموسيقى';state.textContent='♪ شغالة';}
-  catch(e){btn.textContent='شغّلي الأغنية ♫';state.textContent='اضغطي للتشغيل';}
- }
+ const audio=document.getElementById('siteMusic'),btn=document.getElementById('musicToggle');
+ const sync=()=>{btn.textContent=audio.paused?'♫':'Ⅱ';btn.setAttribute('aria-label',audio.paused?'تشغيل الأغنية':'إيقاف الأغنية');btn.title=audio.paused?'تشغيل الأغنية':'إيقاف الأغنية';};
+ async function start(){try{await audio.play();}catch(e){}sync();}
  btn.addEventListener('click',async()=>{
-  if(audio.paused) await play();
-  else{audio.pause();btn.textContent='شغّلي الأغنية ♫';state.textContent='متوقفة';}
+  if(audio.paused) await start();
+  else audio.pause();
+  sync();
  });
+ audio.addEventListener('play',sync);audio.addEventListener('pause',sync);
+ document.addEventListener('pointerdown',e=>{if(e.target.closest('#musicDock'))return;if(audio.paused)start();},{once:true});
+ document.addEventListener('keydown',()=>{if(audio.paused)start();},{once:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!audio.paused)audio.play().catch(()=>{});});
- play();
+ start();
 })();
 </script>
 
