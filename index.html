@@ -136,21 +136,30 @@ section>button,#gift #open{padding:10px 24px}
 </head>
 <body>
 
-<audio id="siteMusic" src="/ahwak.mp3" preload="auto" loop playsinline></audio>
+<audio id="siteMusic" src="/ahwak.mp3" preload="auto" playsinline></audio>
 <div id="musicDock" aria-label="التحكم في الموسيقى">
  <button id="musicToggle" type="button" aria-label="إيقاف أو تشغيل الأغنية" title="إيقاف أو تشغيل الأغنية">♫</button>
 </div>
 <script>
 (()=>{
  const audio=document.getElementById('siteMusic'),btn=document.getElementById('musicToggle');
+ const songStart=27.5;
  const sync=()=>{btn.textContent=audio.paused?'♫':'Ⅱ';btn.setAttribute('aria-label',audio.paused?'تشغيل الأغنية':'إيقاف الأغنية');btn.title=audio.paused?'تشغيل الأغنية':'إيقاف الأغنية';};
- async function start(){try{await audio.play();}catch(e){}sync();}
+ async function start(){
+  try{
+   if(audio.readyState<1) await new Promise(resolve=>audio.addEventListener('loadedmetadata',resolve,{once:true}));
+   if(audio.currentTime<songStart) audio.currentTime=songStart;
+   await audio.play();
+  }catch(e){}
+  sync();
+ }
  btn.addEventListener('click',async()=>{
   if(audio.paused) await start();
   else audio.pause();
   sync();
  });
  audio.addEventListener('play',sync);audio.addEventListener('pause',sync);
+ audio.addEventListener('ended',()=>{audio.currentTime=songStart;start();});
  document.addEventListener('pointerdown',e=>{if(e.target.closest('#musicDock'))return;if(audio.paused)start();},{once:true});
  document.addEventListener('keydown',()=>{if(audio.paused)start();},{once:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!audio.paused)audio.play().catch(()=>{});});
