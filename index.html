@@ -140,6 +140,13 @@ section>button,#gift #open{padding:10px 24px}
 #siteCredits a{color:#ffe0a8;text-decoration:none;border-bottom:1px solid #ffe0a866}
 #siteCredits .made-with-love{margin-top:10px;color:#ffd6e2;font-size:14px}
 @media(max-width:420px){#siteCredits{width:calc(100% - 24px);padding:20px 10px 26px;font-size:12px}}
+
+/* A tiny, soft teddy gift illustration instead of the heavy 3D box */
+.teddy-gift{width:min(230px,58vw);margin:8px auto 22px;position:relative;animation:teddy-float 4s ease-in-out infinite;filter:drop-shadow(0 9px 12px #39051e25)}
+.teddy-gift svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes teddy-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.teddy-gift{animation:none}}
+
 </style>
 </head>
 <body>
@@ -181,7 +188,29 @@ section>button,#gift #open{padding:10px 24px}
 </section>
 <section id="gift">
  <div><h2>دي بتاعتك</h2><p>افتحيها، متتكسفيش</p></div>
- <div><div id="msg" class="box">يا إسراء،<br>فكرت أجيبلك حاجة شبه شوكولاتة أو أي حاجة، وبعدين قلت أعملك حاجة هتفضل موجودة وعمرها ما هتضيع مهما حصل.<br><br><span dir="ltr" lang="en">Happy New Year, and here's to another year of having you in my life.</span></div>
+ <div>
+ <div class="teddy-gift" aria-label="دبدوب كيوت ماسك هدية" role="img">
+  <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+   <ellipse cx="120" cy="204" rx="62" ry="8" fill="#5b1230" opacity=".12"/>
+   <path d="M73 124 Q45 137 52 166 Q58 188 83 178 L99 157 M167 124 Q195 137 188 166 Q182 188 157 178 L141 157" fill="#b98262" stroke="#85543f" stroke-width="3" stroke-linecap="round"/>
+   <ellipse cx="120" cy="147" rx="54" ry="52" fill="#c99673" stroke="#85543f" stroke-width="3"/>
+   <ellipse cx="120" cy="151" rx="31" ry="33" fill="#f0d5bd"/>
+   <circle cx="75" cy="48" r="25" fill="#c99673" stroke="#85543f" stroke-width="3"/><circle cx="165" cy="48" r="25" fill="#c99673" stroke="#85543f" stroke-width="3"/>
+   <circle cx="75" cy="48" r="12" fill="#edb9b0"/><circle cx="165" cy="48" r="12" fill="#edb9b0"/>
+   <ellipse cx="120" cy="86" rx="55" ry="51" fill="#c99673" stroke="#85543f" stroke-width="3"/>
+   <ellipse cx="120" cy="102" rx="29" ry="22" fill="#f0d5bd"/>
+   <circle cx="101" cy="83" r="4.5" fill="#49332d"/><circle cx="139" cy="83" r="4.5" fill="#49332d"/>
+   <ellipse cx="120" cy="96" rx="5" ry="4" fill="#8e4e52"/>
+   <path d="M120 100 Q114 108 108 102 M120 100 Q126 108 132 102" fill="none" stroke="#85543f" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="88" cy="97" r="7" fill="#e99a9b" opacity=".6"/><circle cx="152" cy="97" r="7" fill="#e99a9b" opacity=".6"/>
+   <path d="M83 130 Q97 120 109 137 M157 130 Q143 120 131 137" fill="none" stroke="#85543f" stroke-width="9" stroke-linecap="round"/>
+   <rect x="91" y="126" width="58" height="47" rx="7" fill="#d94d68" stroke="#8e2944" stroke-width="3"/>
+   <path d="M120 127 V172 M92 145 H148" stroke="#ffe3a9" stroke-width="8"/>
+   <path d="M120 128 C98 111 99 101 111 106 Q120 110 120 128 C120 110 136 101 142 109 Q148 119 120 128Z" fill="#ffe3a9" stroke="#c78b52" stroke-width="2"/>
+   <path d="M100 183 Q120 194 140 183" fill="none" stroke="#85543f" stroke-width="3" stroke-linecap="round"/>
+   <path d="M54 25 l4 -9 4 9 9 4 -9 4 -4 9 -4 -9 -9 -4z M190 76 l3 -7 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3z" fill="#ffe3a9"/>
+  </svg>
+ </div><div id="msg" class="box">يا إسراء،<br>فكرت أجيبلك حاجة شبه شوكولاتة أو أي حاجة، وبعدين قلت أعملك حاجة هتفضل موجودة وعمرها ما هتضيع مهما حصل.<br><br><span dir="ltr" lang="en">Happy New Year, and here's to another year of having you in my life.</span></div>
  <button id="open">افتحي الهدية</button></div>
 </section>
 <section>
@@ -309,11 +338,7 @@ const heart=cloud(N,()=>new T.Vector3(rnd(20),rnd(14),rnd(8)),0xffffff,.085);
 let goal=name;addEventListener('click',e=>{if(scrollY<innerHeight/2&&!e.target.closest('button'))goal=goal===name?heartPoints:name});
 const mat=c=>new T.MeshStandardMaterial({color:c,metalness:.45,roughness:.3});
 const cube=(w,h,d,c,p,y=0)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.y=y;p.add(m);return m};
-const box=new T.Group(),lid=new T.Group();S.add(box);box.add(lid);
-cube(2,1.5,2,0x9e2b25,box);cube(.35,1.52,2.02,0xe9d3a1,box);cube(2,1.52,.35,0xe9d3a1,box);
-cube(2.2,.4,2.2,0xb53a2d,lid);cube(.38,.42,2.22,0xe9d3a1,lid);cube(2.22,.42,.38,0xe9d3a1,lid);
-for(const side of[-1,1]){const b=new T.Mesh(new T.TorusGeometry(.35,.09,12,40),mat(0xe9d3a1));b.position.set(side*.33,.48,0);b.rotation.z=side*-.5;lid.add(b)}
-lid.position.y=.9;
+
 let opened=0;const sparks=[];
 function burst(x,y){for(const c of[0xe9d3a1,0xff86b0,0x9ad7ff]){const p=cloud(150,()=>new T.Vector3(),c,.11);p.position.set(x,y,0);
  p.userData={v:Array.from({length:150},()=>new T.Vector3().randomDirection().multiplyScalar(.04+Math.random()*.07)),life:1};sparks.push(p)}}
@@ -328,18 +353,12 @@ halo.position.set(0,-2*H-.1,-1.3);halo.rotation.x=.25;S.add(halo);
 const lanterns=[];
 window.fly=()=>{const m=new T.Mesh(new T.CylinderGeometry(.28,.2,.55,16),new T.MeshBasicMaterial({color:0xffb45e}));
  m.position.set(rnd(5),-3*H-H/2,rnd(3));S.add(m);lanterns.push(m);burst(0,-3*H)};
-const ray=new T.Raycaster();
-addEventListener('click',e=>{if(e.target.closest('button,textarea,.box'))return;
- ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),C);
- if(!opened&&ray.intersectObject(box,true).length)document.getElementById('open').click()});
 let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
 R.setAnimationLoop(ms=>{const t=ms/1000;
  C.position.set(mx*1.5,-scrollY/innerHeight*H,12);
  const q=heart.geometry.attributes.position;for(let i=0;i<N;i++){const g=goal[i];q.setXYZ(i,q.getX(i)+(g.x-q.getX(i))*.03,q.getY(i)+(g.y-q.getY(i))*.03,q.getZ(i)+(g.z-q.getZ(i))*.03)}q.needsUpdate=true;
  heart.rotation.y=Math.sin(t*.4)*.2;heart.scale.setScalar(Math.min(1,C.aspect*1.2));
  stars.rotation.z=Math.sin(t*.05)*.05;heroHeart.rotation.y=Math.sin(t*.7)*.18;heroHeart.rotation.x=Math.sin(t*.5)*.08;halo.rotation.z=-t*.22;
- box.position.y=-H-.4+Math.sin(t*1.5)*.15;box.rotation.set(.3,t*.5,0);
- lid.position.y+=((opened?2.3:.9)-lid.position.y)*.05;lid.rotation.z+=((opened?.6:0)-lid.rotation.z)*.05;
  for(const l of lanterns){l.position.y+=.012;l.position.x+=Math.sin(t+l.position.z*3)*.004;if(l.position.y>-3*H+H/2)l.position.y=-3*H-H/2}
  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i],a=p.geometry.attributes.position,u=p.userData;
   u.v.forEach((v,j)=>{v.y-=.0008;a.setXYZ(j,a.getX(j)+v.x,a.getY(j)+v.y,a.getZ(j)+v.z)});a.needsUpdate=true;
