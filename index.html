@@ -78,19 +78,8 @@ button:disabled{opacity:.6;cursor:wait}
 #siteCredits .made-with-love{margin-top:10px;color:#a94e73;font-size:14px}
 .heart-float{position:fixed;z-index:0;right:8%;top:72%;pointer-events:none;color:#d8799c;opacity:.35;font-size:20px;animation:heart-drift 6s ease-in-out infinite}
 @keyframes heart-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-/* Signature moment: a fine rose-gold line draws a heart above Esraa's name */
-.hero-signature{width:clamp(86px,18vw,126px);height:clamp(72px,15vw,104px);margin:0 auto -10px;position:relative;display:grid;place-items:center;overflow:visible}
-.hero-signature svg{width:100%;height:100%;overflow:visible}
-.hero-signature .heart-line{fill:none;stroke:#c47b96;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:190;stroke-dashoffset:190;animation:heart-draw 2.1s cubic-bezier(.55,.05,.25,1) .25s forwards}
-.hero-signature .heart-core{fill:#d87899;opacity:0;transform-origin:50% 50%;animation:heart-arrive .65s ease 2.05s forwards}
-.hero-signature .glint{fill:#c99a70;opacity:0;animation:glint-on .7s ease 2.1s forwards}
-@keyframes heart-draw{to{stroke-dashoffset:0}}
-@keyframes heart-arrive{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
-@keyframes glint-on{to{opacity:.85}}
-/* Quiet reveal as each section enters the viewport */
-section.reveal-ready{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-section.reveal-ready.in-view{opacity:1;transform:none}
-
+section:not(:first-of-type){animation:card-arrive .55s ease both}
+@keyframes card-arrive{from{opacity:.6;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){section{padding:58px 17px;gap:20px}section:first-of-type{min-height:88svh}.cards,#wishNotes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards button{min-height:116px;padding:12px 8px}.wish-note{min-height:145px;padding:18px 16px}.wish-note p{font-size:19px}.cat-hanger{right:4px;width:68px}#messageForm{padding-top:62px}}
 @media(max-width:380px){.cards,#wishNotes{grid-template-columns:1fr}.cards button{min-height:84px}.wish-note{min-height:unset}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -130,13 +119,7 @@ section.reveal-ready.in-view{opacity:1;transform:none}
 </script>
 
 <section>
- <div><div class="hero-signature" aria-hidden="true">
-  <svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg">
-   <path class="heart-line" d="M60 80 C49 68 13 46 20 24 C26 5 51 12 60 31 C69 12 94 5 100 24 C107 46 71 68 60 80Z"/>
-   <path class="heart-core" d="M60 65 C53 58 37 47 40 36 C43 27 54 29 60 39 C66 29 77 27 80 36 C83 47 67 58 60 65Z"/>
-   <circle class="glint" cx="17" cy="57" r="2.1"/><circle class="glint" cx="103" cy="58" r="1.8"/>
-  </svg>
- </div><h1>إسراء</h1><p>بصي، أنا مش شاطر في الكلام… فعملتلك ده.</p><div id="count" aria-live="polite"></div></div>
+ <div><h1>إسراء</h1><p>بصي، أنا مش شاطر في الكلام… فعملتلك ده.</p><div id="count" aria-live="polite"></div></div>
  <button onclick="document.getElementById('gift').scrollIntoView({behavior:'smooth'})">انزلي تحت</button>
 </section>
 <section id="gift">
@@ -243,14 +226,6 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 $('open').onclick=()=>{$('msg').classList.add('on');$('open').hidden=true};
-const calmSections=[...document.querySelectorAll('body>section')].slice(1);
-if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
- calmSections.forEach(s=>s.classList.add('reveal-ready'));
- const revealObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target)}});
- },{threshold:.12});
- calmSections.forEach(s=>revealObserver.observe(s));
-}else{calmSections.forEach(s=>s.classList.add('in-view'))}
 </script>
 
 <div class="heart-float" aria-hidden="true">♥</div>
