@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#160b2c"/><stop offset=".55" stop-color="#65153e"/><stop offset="1" stop-color="#d0446b"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffb7ce" stop-opacity=".75"/><stop offset="1" stop-color="#ffb7ce" stop-opacity="0"/></radialGradient>
+ <linearGradient id="heart" x2="0" y2="1"><stop stop-color="#ff9fbd"/><stop offset="1" stop-color="#a90d45"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="630" rx="30" fill="url(#bg)"/>
+<circle cx="900" cy="145" r="190" fill="url(#glow)"/>
+<circle cx="920" cy="125" r="76" fill="#ffe5c1" opacity=".95"/>
+<g fill="#fff1e8" opacity=".8"><circle cx="95" cy="90" r="3"/><circle cx="230" cy="160" r="2"/><circle cx="690" cy="75" r="3"/><circle cx="1090" cy="300" r="2"/><circle cx="790" cy="530" r="3"/><circle cx="370" cy="510" r="2"/></g>
+<g transform="translate(155 150)">
+ <ellipse cx="270" cy="350" rx="220" ry="45" fill="#09051b" opacity=".38" filter="url(#shadow)"/>
+ <path d="M270 340C210 285 75 205 92 112C107 30 215 27 270 106C325 27 433 30 448 112C465 205 330 285 270 340Z" fill="url(#heart)" stroke="#ffd0dc" stroke-width="7"/>
+ <path d="M270 340C210 285 75 205 92 112C107 30 215 27 270 106C325 27 433 30 448 112C465 205 330 285 270 340Z" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2"/>
+ <text x="270" y="205" text-anchor="middle" fill="#fff7f5" font-family="Georgia,serif" font-size="65" font-style="italic">Esraa</text>
+ <path d="M270 245c-22-28-64-12-53 17 8 20 53 49 53 49s45-29 53-49c11-29-31-45-53-17Z" fill="#fff1f4"/>
+</g>
+<g font-family="Georgia,serif" fill="#fff4ee">
+ <text x="760" y="345" font-size="82" font-weight="bold">For Esraa</text>
+ <text x="765" y="415" font-size="38" fill="#ffd6a6">A little universe, made with love</text>
+ <text x="765" y="490" font-size="31" fill="#ffe9e4">Happy New Year ♥ 2027</text>
+</g>
+<g fill="none" stroke="#ffb7ce" stroke-width="5" opacity=".9"><path d="M710 165c-22-27-62-9-50 20 9 20 50 46 50 46s41-26 50-46c12-29-28-47-50-20Z"/><path d="M1080 470c-14-18-42-6-34 14 6 14 34 32 34 32s28-18 34-32c8-20-20-32-34-14Z"/></g>
+</svg>
